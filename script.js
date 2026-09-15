@@ -105,19 +105,23 @@ function renderPublications() {
         <p class="pub-venue">${pub.venue}</p>
         <div class="pub-meta-row">
           ${doiLink}
-          <button class="copy-btn" type="button">Copy citation</button>
+          <button class="copy-btn" type="button">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-copy"/></svg>
+            <span class="copy-btn-label">Copy citation</span>
+          </button>
         </div>
       </div>
     `;
 
     li.querySelector(".copy-btn").addEventListener("click", (e) => {
       const btn = e.currentTarget;
+      const label = btn.querySelector(".copy-btn-label");
       navigator.clipboard.writeText(citationText(pub)).then(() => {
-        const original = btn.textContent;
-        btn.textContent = "Copied";
+        const original = label.textContent;
+        label.textContent = "Copied";
         btn.classList.add("is-copied");
         setTimeout(() => {
-          btn.textContent = original;
+          label.textContent = original;
           btn.classList.remove("is-copied");
         }, 1800);
       });
@@ -161,7 +165,7 @@ renderPublications();
 
 // ===== Scrollspy nav =====
 const navLinks = document.querySelectorAll(".site-nav a");
-const sections = ["about", "research", "publications", "contact"].map((id) => document.getElementById(id));
+const sections = ["about", "research", "projects", "publications", "cv", "contact"].map((id) => document.getElementById(id));
 
 const spyObserver = new IntersectionObserver(
   (entries) => {

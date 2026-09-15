@@ -60,6 +60,22 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .skip-link a:focus { left: 0; }
 
+/* ============ Icons ============ */
+.icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+.icon-sm { width: 14px; height: 14px; }
+.icon-lg { width: 30px; height: 30px; }
+.icon-brand {
+  color: var(--accent-pulse);
+  margin-right: 7px;
+}
+
 /* ============ Header / Nav ============ */
 .site-header {
   position: sticky;
@@ -85,6 +101,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-size: 1.05rem;
   color: var(--ink);
   text-decoration: none;
+  display: flex;
+  align-items: center;
 }
 
 .site-nav {
@@ -156,6 +174,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   margin-bottom: 28px;
 }
 
+.tag-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+.tag-row li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-teal);
+  background: var(--accent-teal-light);
+  border: 1px solid transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
 .pulse-wrap {
   color: var(--accent-pulse);
   margin: 8px 0 32px;
@@ -186,7 +223,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .btn-primary, .btn-secondary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 11px 20px;
   font-size: 0.95rem;
   text-decoration: none;
@@ -247,7 +286,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* ============ About ============ */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 220px;
+  grid-template-columns: 1fr 200px;
   gap: 40px;
   align-items: start;
 }
@@ -255,11 +294,31 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .about-photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 4px;
   border: 1px solid var(--rule);
 }
+
+.fact-row {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fact-row li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.fact-row .icon { color: var(--accent-teal); }
 
 @media (max-width: 640px) {
   .about-grid {
@@ -276,16 +335,29 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .research-item {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 24px;
+  grid-template-columns: 44px 1fr;
+  gap: 20px;
   padding: 22px 0;
   border-bottom: 1px solid var(--rule);
+}
+
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-pulse);
 }
 
 .research-item dt {
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--accent-teal);
+  margin-bottom: 4px;
 }
 
 .research-item dd {
@@ -295,9 +367,130 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 @media (max-width: 640px) {
   .research-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
   }
+  .icon-badge { width: 34px; height: 34px; }
+}
+
+/* ============ Projects ============ */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.project-card {
+  background: var(--paper);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-head .icon {
+  color: var(--accent-pulse);
+  width: 22px;
+  height: 22px;
+}
+
+.project-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.status-published {
+  color: var(--accent-teal);
+  border-color: var(--accent-teal);
+  background: var(--accent-teal-light);
+}
+
+.status-progress {
+  color: var(--accent-pulse);
+  border-color: var(--accent-pulse);
+}
+
+.project-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.project-card p {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+.project-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.project-tags li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--accent-teal);
+  width: fit-content;
+}
+.project-link:hover { color: var(--accent-pulse); }
+
+@media (max-width: 640px) {
+  .project-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ CV ============ */
+.cv-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.cv-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-pulse);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .cv-block { flex-direction: column; gap: 16px; }
 }
 
 /* ============ Publications ============ */
@@ -425,6 +618,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-body);
   font-size: 0.82rem;
   background: none;
@@ -459,11 +655,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .contact-list li {
   display: flex;
-  gap: 20px;
+  gap: 14px;
   padding: 16px 0;
   border-bottom: 1px solid var(--rule);
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
+}
+
+.contact-list .icon { color: var(--accent-pulse); }
+
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .contact-label {

@@ -14,8 +14,17 @@ assets/         # profile photo
 ## Updating content
 
 - **Bio / research focus / contact info** — edit directly in `index.html`.
+- **Projects** — each project is one `<article class="project-card">` block in the Projects section of `index.html`. Copy a block to add a new one; change the icon (`<use href="#icon-...">`), status badge (`status-published` or `status-progress`), title, description, tags, and optional "View paper" link.
 - **Publications** — edit the `publications` array at the top of `script.js`. Each entry needs `type` (`"journal"` or `"conference"`), `title`, `authors`, `venue`, and `doi` (leave `doi: ""` if none). The list re-renders automatically, including numbering and the copy-citation button.
-- **Photo** — replace `assets/uday-debnath.jpg` (keep it under ~200KB; resize to ~900px wide for fast loading).
+- **CV** — replace `assets/CV-Uday-Debnath.pdf` with your real CV, keeping the exact filename, so the Download CV button in the CV section serves it. A placeholder PDF is included so the button doesn't 404 until you swap it.
+- **Photo** — the photo is embedded directly in `index.html` as base64 (inside the `<img id="profilePhoto" src="data:image/jpeg;base64,...">` tag) so it always displays regardless of hosting. To replace it: put a new photo at `assets/your-photo.jpg`, then run:
+  ```
+  python3 -c "
+  import base64
+  print(base64.b64encode(open('assets/your-photo.jpg','rb').read()).decode())
+  " > new_photo_base64.txt
+  ```
+  and paste the output in place of the existing base64 string after `data:image/jpeg;base64,`. Keep photos under ~200KB (resize to ~900px on the long edge) for fast loading, and make sure EXIF rotation is applied before encoding (e.g. `PIL.ImageOps.exif_transpose`) or phone photos may appear sideways.
 
 ## Running locally
 
